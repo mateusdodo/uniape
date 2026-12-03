@@ -1,0 +1,11 @@
+UPDATE public.paradas_onibus SET latitude=-4.9729689, longitude=-39.0163401, endereco='Av. Presidente Vargas, 2320 — Terminal Rodoviário', ordem=CASE WHEN sentido='ida' THEN 1 ELSE 7 END WHERE nome='Rodoviária de Quixadá';
+UPDATE public.paradas_onibus SET latitude=-4.9701463, longitude=-39.0194211, endereco='Rua Basílio Emiliano Pinto, 420 — Centro, esquina com Rua Rui Barbosa', ordem=2 WHERE id='eeca8ecb-3ef6-4596-8a7e-69a2d43e5884';
+UPDATE public.paradas_onibus SET ordem=3 WHERE id='4593fbee-84db-483b-abaf-3f315ccb3f3c';
+UPDATE public.paradas_onibus SET ordem=4 WHERE id='cd6fc105-2922-484f-af6a-c58874d3d403';
+UPDATE public.paradas_onibus SET ordem=3 WHERE id='0299e75e-d260-4d3c-97fd-f3bffdf87989';
+UPDATE public.paradas_onibus SET ordem=4 WHERE id='9467b218-217b-4059-91fe-10f3be75d417';
+UPDATE public.paradas_onibus SET latitude=-4.9727268, longitude=-39.0224448, ordem=5 WHERE nome='Av. José Caetano Almeida, 861' AND sentido='volta';
+UPDATE public.paradas_onibus SET latitude=-4.9726646, longitude=-39.0197866, endereco='Av. José Caetano Almeida, 503 — Centro, esquina com Rua Rui Barbosa', ordem=6 WHERE nome='Av. José Caetano Almeida, 503' AND sentido='volta';
+INSERT INTO public.paradas_onibus(nome,endereco,sentido,latitude,longitude,ordem) SELECT 'Campus UFC Quixadá','Av. José de Freitas Queiroz, 5003','ida',-4.9792321,-39.0565708,6 WHERE NOT EXISTS (SELECT 1 FROM public.paradas_onibus WHERE nome='Campus UFC Quixadá' AND sentido='ida');
+INSERT INTO public.paradas_onibus(nome,endereco,sentido,latitude,longitude,ordem) SELECT 'Campus UFC Quixadá','Av. José de Freitas Queiroz, 5003','volta',-4.9792321,-39.0565708,1 WHERE NOT EXISTS (SELECT 1 FROM public.paradas_onibus WHERE nome='Campus UFC Quixadá' AND sentido='volta');
+UPDATE public.imoveis SET latitude=NULL, longitude=NULL, parada_ida_nome=NULL, parada_ida_minutos=NULL, parada_volta_nome=NULL, parada_volta_minutos=NULL, transporte_fonte=NULL WHERE transporte_fonte IN ('osrm','estimativa');

@@ -1,0 +1,5 @@
+CREATE POLICY "Proprietarios enviam fotos proprias" ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='imoveis-fotos' AND (storage.foldername(name))[1]=(SELECT auth.uid())::text AND EXISTS(SELECT 1 FROM public.profiles WHERE id=(SELECT auth.uid()) AND tipo_conta='proprietario'));
+CREATE POLICY "Autor consulta fotos proprias" ON storage.objects FOR SELECT TO authenticated USING(bucket_id='imoveis-fotos' AND owner_id=(SELECT auth.uid())::text AND (storage.foldername(name))[1]=(SELECT auth.uid())::text);
+CREATE POLICY "Autor remove fotos proprias" ON storage.objects FOR DELETE TO authenticated USING(bucket_id='imoveis-fotos' AND owner_id=(SELECT auth.uid())::text AND (storage.foldername(name))[1]=(SELECT auth.uid())::text);
+CREATE OR REPLACE FUNCTION public.validar_limite_fotos() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN IF cardinality(NEW.fotos)>5 THEN RAISE EXCEPTION 'Máximo de 5 fotos por anúncio'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER validar_limite_fotos BEFORE INSERT OR UPDATE OF fotos ON public.imoveis FOR EACH ROW EXECUTE FUNCTION public.validar_limite_fotos();

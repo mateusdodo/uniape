@@ -1,0 +1,1 @@
+ALTER TYPE public.tipo_imovel RENAME VALUE 'republica' TO 'casa';
